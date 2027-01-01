@@ -92,3 +92,6 @@ dialog p{font-size:.92rem}#total{font-weight:700;font-size:1.2rem;margin:1rem 0}
  .choose button{padding-inline:.62rem;font-size:.78rem;gap:.2rem}
  .palette{font-size:.75rem;gap:.6rem .72rem}
 }
+
+.crop[data-focus="3"] #progress:not(:empty){top:18px;left:12px;background:#2e110cde;font-size:.7rem;padding:5px 9px}
+@media(max-width:400px){.crop[data-focus="3"] #progress:not(:empty){top:65px;left:auto;right:12px}}

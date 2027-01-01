@@ -42,7 +42,7 @@
     if(walk){
       cancel();hold=scrollY;
       position=Math.round(position);
-      $('hint').textContent=follow.matches?'Scroll to walk · Drag to look around.':'Drag to look around. Scroll motion is off.';
+      $('hint').textContent=walk.stills?'Pre-rendered views · Choose a lens or stop.':follow.matches?'Scroll to walk · Drag to look around.':'Drag to look around. Scroll motion is off.';
       schedule();
     }
   }
@@ -61,7 +61,7 @@
     return new Promise((ok,fail)=>{
       const script=document.createElement('script');
       const timer=setTimeout(()=>{script.remove();fail(new Error('timeout'))},14000);
-      script.src='viewer.js';
+      script.src='viewer.js?edition=2';
       script.onload=()=>{clearTimeout(timer);ok(window.StudioLamp)};
       script.onerror=()=>{clearTimeout(timer);script.remove();fail(new Error('unavailable'))};
       document.head.append(script);
@@ -72,8 +72,9 @@
     toggle.disabled=true;toggle.textContent='Loading 3D…';
     try{
       engine=await load();
-      if(!canvas.getContext('webgl2',{antialias:true,powerPreference:'low-power'}))throw Error('WebGL unavailable');
-      walk=engine.createWalk(canvas,stop,await engine.studioAtlas());
+      const webgl=canvas.getContext('webgl2',{antialias:true,powerPreference:'low-power'});
+      walk=webgl?engine.createWalk(canvas,stop,await engine.studioAtlas())
+        :await engine.createFrames(canvas,'court');
       optics.hidden=false;resetOptics();
       document.body.classList.add('touring');
       canvas.hidden=false;still.hidden=true;

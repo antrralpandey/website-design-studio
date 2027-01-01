@@ -54,17 +54,18 @@
       if(!window.StudioLamp)await new Promise((ok,fail)=>{
         const js=document.createElement('script');
         const timeout=setTimeout(()=>{js.remove();fail()},14000);
-        js.src='viewer.js';js.onload=()=>{clearTimeout(timeout);ok()};
+        js.src='viewer.js?edition=2';js.onload=()=>{clearTimeout(timeout);ok()};
         js.onerror=()=>{clearTimeout(timeout);js.remove();fail()};
         document.head.append(js);
       });
-      const sample=await window.StudioLamp.silkSample();
-      if(requestID!==id)return;
-      if(!canvas.getContext('webgl2',{antialias:true,powerPreference:'low-power'}))throw Error();
-      viewer=window.StudioLamp.createSilk(canvas,fallback,sample);
+      const webgl=canvas.getContext('webgl2',{antialias:true,powerPreference:'low-power'});
+      const sample=webgl?await window.StudioLamp.silkSample():await window.StudioLamp.createFrames(canvas,'silk');
+      if(requestID!==id){sample.dispose?.();return}
+      viewer=webgl?window.StudioLamp.createSilk(canvas,fallback,sample):sample;
+      spin.step=viewer.stills?'17.5':'1';
       spin.value=0;state.light=0;state.zoom=1;
       canvas.hidden=el('lighting').hidden=el('orbiter').hidden=false;
-      img.hidden=zoom.hidden=true;message.textContent='';highlight(3);draw();
+      img.hidden=zoom.hidden=true;message.textContent=viewer.stills?'Pre-rendered':'';highlight(3);draw();
     }catch{if(id===requestID)fallback()}
   }
   views.forEach((button,i)=>button.onclick=()=>i===3?open():still(i));

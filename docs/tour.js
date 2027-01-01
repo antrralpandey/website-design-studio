@@ -26,7 +26,7 @@
     if(scene) {
       hold=null;
       state.progress=0;
-      note.textContent=tracked()?'Scroll through the details or choose a view.':'Choose a view below the lamp. Scroll motion is off.';
+      note.textContent=scene.stills?'WebGL 2 unavailable. Pre-rendered views · Choose Whole for three angles.':tracked()?'Scroll through the details or choose a view.':'Choose a view below the lamp. Scroll motion is off.';
       schedule();
     }
   }
@@ -67,7 +67,7 @@
     if(!request)request=new Promise((ok,fail)=>{
       const script=document.createElement('script');
       const timer=setTimeout(()=>{script.remove();fail(new Error('Load timeout'));},14000);
-      script.async=true;script.src='viewer.js';
+      script.async=true;script.src='viewer.js?edition=2';
       script.onerror=()=>{clearTimeout(timer);script.remove();fail(new Error('Unavailable'));};
       script.onload=()=>{clearTimeout(timer);ok(window.StudioLamp);};
       document.head.append(script);
@@ -96,15 +96,16 @@
     opening=true;start.disabled=true;start.textContent='Loading 3D…';
     try{
       const engine=await loadViewer();
-      if(!canvas.getContext('webgl2',{alpha:true,antialias:true,powerPreference:'low-power'}))throw Error('WebGL 2 unavailable');
-      scene=engine.createStage(canvas,message=>exit(message,true),await engine.studioAtlas());
+      const webgl=canvas.getContext('webgl2',{alpha:true,antialias:true,powerPreference:'low-power'});
+      scene=webgl?engine.createStage(canvas,message=>exit(message,true),await engine.studioAtlas())
+        :await engine.createFrames(canvas,'lamp');
       $('lens').hidden=false;
       document.body.classList.add('live');
       tools.hidden=canvas.hidden=false;
       $('caption').hidden=poster.hidden=start.hidden=true;
       reset();
       scene.render(state);
-      note.textContent=tracked()?'Scroll through the details, drag sideways or use the view buttons.':'Choose a view below the lamp. Scroll motion is off.';
+      note.textContent=scene.stills?'WebGL 2 unavailable. Pre-rendered views · Choose Whole for three angles.':tracked()?'Scroll through the details, drag sideways or use the view buttons.':'Choose a view below the lamp. Scroll motion is off.';
       if(!tracked())stage.scrollIntoView({block:'center',behavior:'instant'});
       views[0].focus({preventScroll:true});
     }catch{
@@ -125,15 +126,21 @@
     },640);
   });
   for(const [id,direction] of [['left',-1],['right',1]])
-    $(id).addEventListener('click',()=>{state.angle+=direction*Math.PI/6;schedule()});
+    $(id).addEventListener('click',()=>{if(scene?.stills){
+        state.progress=0;hold=scrollY;cancel();
+        state.angle=((Math.sign(state.angle)+direction+4)%3)-1;
+      }else state.angle+=direction*Math.PI/6;
+      schedule()});
   canvas.addEventListener('pointerdown',e=>{
     if(!e.isPrimary||e.button!==0)return;
     cancel();drag={x:e.clientX,y:e.clientY,angle:state.angle,tilt:state.tilt};
+    if(scene?.stills){state.progress=0;hold=scrollY}
     canvas.setPointerCapture(e.pointerId);
   });
   canvas.addEventListener('pointermove',e=>{
     if(!drag||!e.isPrimary)return;
     state.angle=drag.angle+(e.clientX-drag.x)*.013;
+    if(scene?.stills)state.angle=Math.max(-1,Math.min(1,state.angle));
     if(e.pointerType==='mouse')state.tilt=Math.max(-.42,Math.min(.67,drag.tilt+(e.clientY-drag.y)*.005));
     schedule();
   });

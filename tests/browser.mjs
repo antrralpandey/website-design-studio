@@ -63,21 +63,29 @@ export async function check(browser,folder='reports/integration-'+Date.now()){
       await p.click('.stagehead a');await p.waitForURL('**/#specs');
     });
     await run('failed bundle and retry',desk,async p=>{
-      await p.route('**/viewer.js',r=>r.abort());await p.goto(site.url);
+      await p.route('**/viewer.js*',r=>r.abort());await p.goto(site.url);
       await p.click('#launch');await text(p,'#notice','unavailable');
       assert.ok(await p.isVisible('#poster')&&await p.isEnabled('#launch'));
-      await p.unroute('**/viewer.js');await view(p);
+      await p.unroute('**/viewer.js*');await view(p);
     });
-    await run('WebGL disabled, poster and finish selection remain available',phone,async p=>{
+    await run('WebGL disabled, angle and light frames for all three demos',phone,async p=>{
       await p.addInitScript(()=>{const get=HTMLCanvasElement.prototype.getContext;
         HTMLCanvasElement.prototype.getContext=function(k,...args){return k==='webgl2'?null:get.call(this,k,...args)};});
       await p.goto(site.url);await p.tap('#launch');await text(p,'#notice','unavailable');
       await p.check('input[value=chalk]');await text(p,'#selection','Chalk');
-      assert.ok(await p.isVisible('#poster')&&!await p.isVisible('#model'));
+      assert.ok(await p.isVisible('#model'));
+      await p.tap('#light');await text(p,'#light','off');
+      await p.tap('#right');await p.tap('#lens');await text(p,'#lens','97 mm');
+      await p.tap('#close');assert.ok(await p.isVisible('#poster'));
+      await p.goto(site.url+'courtyard.html');await p.tap('#walkmode');await text(p,'#hint','Pre-rendered');
+      await p.tap('[data-lens="50"]');await p.getByRole('button',{name:'Hills'}).tap();await text(p,'#viewname','Hills');
+      await p.goto(site.url+'textile.html');await p.getByRole('button',{name:'3D silk'}).tap();await text(p,'#progress','Pre-rendered');
+      await p.tap('#sunset');await text(p,'#sunset','Golden');await p.focus('#spin');await p.keyboard.press('End');
+      await text(p,'#degrees','35°');await p.keyboard.press('Escape');assert.ok(await p.isVisible('#portrait'));
     });
     await run('desktop WebGL, lazy loading, controls, scroll both ways, exit and re-entry',desk,async p=>{
       let liveRequests=0;
-      p.on('request',r=>{if(r.url().endsWith('/viewer.js'))liveRequests++});
+      p.on('request',r=>{if(new URL(r.url()).pathname.endsWith('/viewer.js'))liveRequests++});
       await p.goto(site.url);assert.equal(liveRequests,0);
       await p.check('input[value=moss]');await text(p,'#selection','Moss');
       assert.match(await p.getAttribute('#poster','src'),/moss/);
@@ -136,10 +144,10 @@ export async function check(browser,folder='reports/integration-'+Date.now()){
       assert.deepEqual(errors,[]);
     });
     await run('courtyard reduced motion, touch controls and failed bundle',phone,async p=>{
-      await p.route('**/viewer.js',r=>r.abort());await p.goto(site.url+'courtyard.html');
+      await p.route('**/viewer.js*',r=>r.abort());await p.goto(site.url+'courtyard.html');
       await p.tap('#walkmode');await text(p,'#hint','unavailable');
       await p.getByRole('button',{name:'Hills'}).tap();await text(p,'#viewname','Hills');
-      await p.unroute('**/viewer.js');await p.tap('#walkmode');await text(p,'#hint','off');
+      await p.unroute('**/viewer.js*');await p.tap('#walkmode');await text(p,'#hint','off');
       await p.getByRole('button',{name:'Court'}).tap();await text(p,'#viewname','Court');
       await p.evaluate(()=>scrollTo(0,document.body.scrollHeight));await text(p,'#viewname','Court');
       await p.tap('#walkmode');assert.ok(await p.isVisible('#still'));
@@ -159,7 +167,7 @@ export async function check(browser,folder='reports/integration-'+Date.now()){
       assert.ok(await p.isVisible('#portrait'));
     });
     await run('silk without script bundle keeps the gallery and bag',phone,async p=>{
-      await p.route('**/viewer.js',r=>r.abort());await p.goto(site.url+'textile.html');
+      await p.route('**/viewer.js*',r=>r.abort());await p.goto(site.url+'textile.html');
       await p.getByRole('button',{name:'3D silk'}).tap();await text(p,'#progress','unavailable');
       await p.getByRole('button',{name:'Look',exact:true}).tap();
       assert.match(await p.getAttribute('#portrait','src'),/lookbook/);

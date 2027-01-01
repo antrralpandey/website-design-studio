@@ -57,7 +57,7 @@ test('static pages contain local assets, accessible stills and deferred scenes',
     for(const [tag] of html.matchAll(/<img [^>]+>/g))assert.match(tag,/alt="[^"]+"/);
   }
   const media=await readdir('docs/media');
-  for(const name of ['atelier','silk','border','lookbook','anjali','court-0','court-1','court-2','court-3',
+  for(const name of ['court-frames','lamp-frames','silk-frames','atelier','silk','border','lookbook','anjali','court-0','court-1','court-2','court-3',
     'mira-poppy','mira-moss','mira-chalk','detail-1','detail-2','detail-3']){
     assert.ok(media.includes(name+'.webp'),name+' missing');
   }

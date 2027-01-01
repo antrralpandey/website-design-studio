@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.webp binary
+*.woff2 binary
+*.png binary
+docs/viewer.js linguist-generated=true -diff
+docs/industries.js linguist-generated=true
+website-design-studio.md linguist-generated=true
+docs/fonts/NOTICES.txt linguist-generated=true

@@ -1,0 +1,29 @@
+{
+  "name": "website-design-studio",
+  "version": "1.0.0",
+  "description": "Responsive design agent skill, industry brief builder and a progressive Three.js walkthrough",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "preview": "node tools/preview.mjs",
+    "test": "node --test tests/core.test.mjs",
+    "audit": "node skills/website-design-studio/scripts/viewport-audit.mjs",
+    "test:browser": "node tests/browser.mjs",
+    "test:rail": "node --test tests/rail.test.mjs",
+    "render": "node tools/render.mjs",
+    "quote": "node examples/quote/server.mjs",
+    "test:quote": "node --test tests/quote.test.mjs",
+    "capture": "node tools/capture.mjs"
+  },
+  "dependencies": {
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "playwright": "1.57.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -57,7 +57,10 @@ test('static pages contain local assets, accessible stills and deferred scenes',
     for(const [tag] of html.matchAll(/<img [^>]+>/g))assert.match(tag,/alt="[^"]+"/);
   }
   const media=await readdir('docs/media');
-  assert.equal(media.filter(f=>f.endsWith('.webp')).length,11);
+  for(const name of ['atelier','silk','border','lookbook','anjali','court-0','court-1','court-2','court-3',
+    'mira-poppy','mira-moss','mira-chalk','detail-1','detail-2','detail-3']){
+    assert.ok(media.includes(name+'.webp'),name+' missing');
+  }
   for(const f of media)assert.equal((await readFile('docs/media/'+f)).subarray(8,12).toString(),'WEBP');
   const graphic=await readFile('examples/cover.png');
   assert.deepEqual([graphic.readUInt32BE(16),graphic.readUInt32BE(20)],[1280,640]);
@@ -70,7 +73,7 @@ test('font files, viewer and third-party notices are present',async()=>{
   for(const file of ['DM-Mono','Italiana','Manrope'])assert.ok(notices.includes((await read('notices/'+file+'.txt')).trim()));
   const viewer=await read('docs/viewer.js');
   assert.ok(viewer.includes((await read('notices/Three.txt')).trim()));
-  assert.match(viewer,/createWalk/);assert.match(viewer,/createStage/);
+  assert.match(viewer,/createSilk/);assert.match(viewer,/createWalk/);assert.match(viewer,/createStage/);
 });
 test('viewport audit rules and local target guard',()=>{
   assert.equal(screens.length,11);

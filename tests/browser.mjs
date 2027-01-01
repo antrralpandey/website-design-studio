@@ -82,6 +82,8 @@ export async function check(browser,folder='reports/integration-'+Date.now()){
       await p.check('input[value=moss]');await text(p,'#selection','Moss');
       assert.match(await p.getAttribute('#poster','src'),/moss/);
       await view(p);assert.equal(liveRequests,1);
+      await p.click('#lens');await text(p,'#lens','97 mm');
+      await p.click('#lens');await text(p,'#lens','68 mm');
       await p.click('[data-view="2"]');await text(p,'#chapter','Diffuser');
       await p.click('#light');await text(p,'#light','off');
       await p.click('#right');await p.click('#left');await p.click('#reset');await text(p,'#light','on');
@@ -120,6 +122,10 @@ export async function check(browser,folder='reports/integration-'+Date.now()){
       await p.locator('#walkmode').focus();await p.keyboard.press('Enter');
       await text(p,'#walkmode','Exit');
       assert.ok(await p.isVisible('#space'));await text(p,'#viewname','Pool');
+      for(const lens of [35,50]){
+        const btn=p.locator('[data-lens="'+lens+'"]');await btn.click();assert.equal(await btn.getAttribute('aria-pressed'),'true');
+      }
+      await p.click('#reframe');assert.equal(await p.locator('[data-lens="24"]').getAttribute('aria-pressed'),'true');
       await p.getByRole('button',{name:'Entry'}).click();await text(p,'#viewname','Entry');
       for(const [i,caption] of [[1,'Court'],[2,'Pool'],[3,'Hills'],[1,'Court'],[0,'Entry']]){
         await p.locator('.stop').nth(i).evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
@@ -137,6 +143,27 @@ export async function check(browser,folder='reports/integration-'+Date.now()){
       await p.getByRole('button',{name:'Court'}).tap();await text(p,'#viewname','Court');
       await p.evaluate(()=>scrollTo(0,document.body.scrollHeight));await text(p,'#viewname','Court');
       await p.tap('#walkmode');assert.ok(await p.isVisible('#still'));
+    });
+    await run('silk orbit, light change, zoom, stills and WebGL loss',phone,async p=>{
+      await p.goto(site.url+'textile.html');
+      await p.tap('#magnify');assert.equal(await p.getAttribute('#magnify','aria-pressed'),'true');
+      await p.getByRole('button',{name:'Drape'}).tap();assert.match(await p.getAttribute('#portrait','src'),/anjali/);
+      await p.getByRole('button',{name:'3D silk'}).tap();
+      await p.waitForSelector('#pallu');await p.tap('#sunset');await text(p,'#sunset','Golden');
+      await p.tap('#macro');await text(p,'#macro','−');
+      await p.focus('#spin');await p.keyboard.press('End');await text(p,'#degrees','35°');
+      const size=await p.locator('#pallu').boundingBox();
+      assert.ok(size.width>200&&size.height>200);
+      await p.evaluate(()=>document.querySelector('#pallu').dispatchEvent(new Event('webglcontextlost',{cancelable:true})));
+      await text(p,'#progress','unavailable');assert.match(await p.getAttribute('#portrait','src'),/border/);
+      assert.ok(await p.isVisible('#portrait'));
+    });
+    await run('silk without script bundle keeps the gallery and bag',phone,async p=>{
+      await p.route('**/viewer.js',r=>r.abort());await p.goto(site.url+'textile.html');
+      await p.getByRole('button',{name:'3D silk'}).tap();await text(p,'#progress','unavailable');
+      await p.getByRole('button',{name:'Look',exact:true}).tap();
+      assert.match(await p.getAttribute('#portrait','src'),/lookbook/);
+      await p.tap('#add');await text(p,'#total','₹8,400');
     });
     await run('saree mobile gallery, finish, edit, stock and removal',phone,async p=>{
       await p.goto(site.url+'textile.html');

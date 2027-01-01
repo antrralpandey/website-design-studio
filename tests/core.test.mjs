@@ -47,12 +47,18 @@ test('static pages contain local assets, accessible stills and deferred scenes',
     assert.equal(html.match(/<h1\b/g).length,1);
     assert.match(html,/name="viewport"/);
     assert.doesNotMatch(html,/<script[^>]*src="viewer\.js"|src="https?:/);
+    if(['index','courtyard','textile'].includes(page)){
+      const loader=page==='index'?'tour':page;
+      const edition=html.match(/<script[^>]*src="[^"]+[.]js[?]edition=([0-9]+)"/)?.[1];
+      assert.ok(edition,page+' needs a versioned loader');
+      assert.ok((await read('docs/'+loader+'.js')).includes('viewer.js?edition='+edition));
+    }
     const ids=Array.from(html.matchAll(/\sid="([^"]+)"/g),m=>m[1]);
     assert.equal(new Set(ids).size,ids.length);
     for(const [,path] of html.matchAll(/(?:src|href)="([^"]+)"/g)){
       if(path.startsWith('https://'))continue;
       if(path.startsWith('#'))assert.ok(ids.includes(path.slice(1)),path);
-      else await access('docs/'+path.split('#')[0]);
+      else await access('docs/'+path.split(/[?#]/)[0]);
     }
     for(const [tag] of html.matchAll(/<img [^>]+>/g))assert.match(tag,/alt="[^"]+"/);
   }

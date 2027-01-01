@@ -40,6 +40,9 @@ export async function capture(browser){
     await exercise(web.url+'courtyard.html',false,async(p,snap)=>{
       await p.click('#walkmode');await p.waitForSelector('#space');
       await snap('courtyard');
+      await p.locator('.stop').nth(2).evaluate(node=>node.scrollIntoView({block:'center'}));
+      await p.waitForFunction(()=>document.querySelector('#viewname').textContent.includes('Pool'));
+      await snap('pool');
       await p.locator('.stop').nth(3).evaluate(node=>node.scrollIntoView({block:'center'}));
       await p.waitForFunction(()=>document.querySelector('#viewname').textContent.includes('Hills'));
       await snap('hills');
@@ -47,6 +50,11 @@ export async function capture(browser){
     await exercise(web.url+'textile.html',false,async(p,snap)=>{
       await p.check('input[value=hem]');assert.equal(await p.textContent('#price'),'₹8,750');
       await snap('anjali');
+      await p.getByRole('button',{name:'3D silk'}).click();
+      await p.waitForSelector('#pallu');
+      await p.click('#sunset');
+      await p.waitForFunction(()=>document.querySelector('#sunset').textContent==='Golden hour');
+      await snap('silk');
     });
     await exercise(web.url+'textile.html',true,async(p,snap)=>{
       await p.check('input[value=hem]');await p.tap('#add');await p.waitForSelector('dialog[open]');

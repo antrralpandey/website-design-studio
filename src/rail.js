@@ -16,6 +16,9 @@ export function sampleRail(t,eye=new Vector3(),look=new Vector3()){
   const progress=MathUtils.clamp(t,0,1);
   position.getPointAt(progress,eye);
   target.getPointAt(progress,look);
+  // Hold eye height while turning towards the near edge of the reflecting pool.
+  const focus=MathUtils.smoothstep(progress,.43,.7)*(1-MathUtils.smoothstep(progress,.7,.98));
+  look.lerp(new Vector3(2.92,1.13,-3.2),focus);
   return {eye,look};
 }
 export function placeCamera(camera,t,scratch){

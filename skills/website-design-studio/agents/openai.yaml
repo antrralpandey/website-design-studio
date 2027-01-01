@@ -1,0 +1,4 @@
+interface:
+  display_name: "Website Design Studio"
+  short_description: "Research, design and test responsive sites, apps and 3D"
+  default_prompt: "Use $website-design-studio to research my audience, choose a distinctive visual direction and build a responsive website with tested interactions and accessible motion."

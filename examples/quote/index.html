@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tile desk · Local quote exercise</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f0ede3;color:#232c25;font:1rem/1.55 system-ui,sans-serif}
+main{width:min(100% - 2.25rem,32rem);margin:clamp(1.8rem,9vh,5rem) auto}
+small{display:flex;align-items:center;gap:.8rem;letter-spacing:.13em;text-transform:uppercase;font-weight:bold;font-size:.75rem}
+small::before{content:"";width:2.6rem;aspect-ratio:1;background:conic-gradient(#a33c20 25%,#e4c7a8 25% 50%,#a33c20 50% 75%,#e4c7a8 75%)}
+h1{font:400 clamp(3rem,11vw,5.35rem)/1 Georgia,serif;letter-spacing:-.045em;margin:.45em 0 .22em}p{max-width:43ch}
+fieldset{border:0;border-top:1px solid #948e7b;padding:1.5rem 0 0;margin:1.6rem 0 0;min-width:0}
+label{display:block;font-weight:700;margin-bottom:1.18rem}
+select,input,button{font:inherit;display:block;min-height:48px;width:100%;margin-top:.45rem;padding:.8rem;border-radius:3px;border:1px solid #817d6d;background:#faf8f2;color:inherit}
+button{background:#243d35;color:white;font-weight:bold;cursor:pointer}button:hover{background:#833015}
+:focus-visible{outline:3px solid #174796;outline-offset:3px}button:disabled{opacity:.72}output{display:block;margin-top:1rem;font-weight:600}
+</style>
+<main>
+<small>Tile desk &nbsp; / &nbsp; Local demo</small>
+<h1>Plan a quote.</h1>
+<p>Choose a sample tile and quantity. Requests stay in a temporary local database until this server stops. No supplier is contacted.</p>
+<form>
+<fieldset><label>Tile<select id="sku"><option value="TILE-A">Clay · Pack of 4</option><option value="TILE-B">Chalk · Pack of 6</option></select></label>
+<label>Quantity in tiles, up to 120<input type="number" id="qty" min="1" max="120" step="1" value="12" required></label>
+<button type="submit">Save sample request</button></fieldset>
+<output role="status" aria-live="polite"></output>
+</form>
+</main>
+<script>
+const form=document.querySelector('form'),group=document.querySelector('fieldset'),note=document.querySelector('output');
+const button=document.querySelector('button');
+let draft=null;
+form.oninput=()=>{note.textContent='';button.textContent='Save sample request'};
+form.onsubmit=async e=>{
+  e.preventDefault();
+  if(group.disabled)return;
+  const body=JSON.stringify({sku:document.getElementById('sku').value,qty:document.getElementById('qty').valueAsNumber});
+  if(draft?.body!==body)draft={key:crypto.randomUUID(),body};
+  group.disabled=true;note.textContent='Saving locally…';
+  try{
+    const res=await fetch('/quotes',{method:'POST',headers:{'Content-Type':'application/json','Idempotency-Key':draft.key},body,signal:AbortSignal.timeout(8000)});
+    const result=await res.json();
+    if(!res.ok){note.textContent=result.message;return}
+    note.textContent=(result.replayed?'Already saved':'Saved locally')+' · Request '+result.id+' · '+result.qty+' tiles. This is an enquiry only.';
+    button.textContent='Replay same request';
+  }catch{note.textContent='Could not confirm. Retry the same selection.'}
+  finally{group.disabled=false}
+};
+</script>
+</html>

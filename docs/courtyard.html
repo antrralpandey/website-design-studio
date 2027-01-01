@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#192423">
+<meta name="description" content="Follow a four-stop 3D camera path through a fictional shaded courtyard or use its stills and numbered plan.">
+<title>Between walls — Court House</title>
+<link href="studio.css" rel="stylesheet">
+<link href="courtyard.css" rel="stylesheet">
+<script defer src="courtyard.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#plan">Skip to plan</a>
+<header class="mast shell">
+ <a class="brand" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M0 0h40v40H0zM6 20a14 14 0 1 0 28 0 14 14 0 1 0-28 0"/></svg>Court House</a>
+ <nav aria-label="Examples"><a href="index.html">Lamp study</a></nav>
+ <a class="kit" href="brief.html">Brief builder <span class="arrow" aria-hidden="true"></span></a>
+</header>
+<main>
+<div class="route shell">
+ <section class="lead stop">
+  <p class="label">01 &nbsp; / &nbsp; Arrival</p>
+  <h1>Between<br>walls<span>.</span></h1>
+  <p>Follow the changing light from a shaded passage to a round opening in a clay wall.</p>
+  <a href="#plan">Skip to the plan ↓</a>
+ </section>
+ <section class="frame" aria-label="Four views of the courtyard">
+  <div class="viewport">
+   <img id="still" width="1600" height="1000" src="media/court-0.webp" alt="Slatted canopy across a clay and stone entrance, with a round opening beyond." fetchpriority="high">
+   <canvas id="space" aria-label="Court House. Choose a viewpoint with the controls below." hidden></canvas>
+  </div>
+  <div class="railbar" hidden>
+   <button id="walkmode" aria-controls="space">Start 3D walk</button>
+   <div class="pick" role="group" aria-label="Viewpoints">
+    <button aria-pressed="true">Entry</button><button aria-pressed="false">Court</button><button aria-pressed="false">Pool</button><button aria-pressed="false">Hills</button>
+   </div>
+  </div>
+  <div class="status"><span class="label" id="viewname">01 / Entry</span><span id="hint" role="status">Concept render</span></div>
+ </section>
+ <div class="stops">
+  <article class="stop">
+   <img src="media/court-1.webp" width="1600" height="1000" alt="The passage opens onto an unroofed court between a stair and a raised pool." loading="lazy">
+   <p class="label">02 &nbsp; / &nbsp; Court</p><h2>Out of shade.</h2>
+   <p>Timber slats draw stripes across the paving. Beyond them the court opens to the sky, with steps on the left and a pool on the right.</p>
+  </article>
+  <article class="stop">
+   <img src="media/court-2.webp" width="1600" height="1000" alt="The stone rim at the edge of the pool leads toward the far clay wall." loading="lazy">
+   <p class="label">03 &nbsp; / &nbsp; Pool</p><h2>A stone edge.</h2>
+   <p>The long rim of the basin guides the eye towards the clay wall. The path stays on the paving and curves to the left.</p>
+  </article>
+  <article class="stop">
+   <img src="media/court-3.webp" width="1600" height="1000" alt="An oblique view through a deep circular opening framing pale distant hills." loading="lazy">
+   <p class="label">04 &nbsp; / &nbsp; Hills</p><h2>A framed view.</h2>
+   <p>At the last turn the thick edge of the opening comes into view. The hills shift within the circle as the camera moves sideways.</p>
+  </article>
+ </div>
+</div>
+<section id="plan" tabindex="-1">
+ <div class="shell floor">
+  <div>
+   <p class="label">Court House &nbsp; / &nbsp; Study 02</p>
+   <h2>The route.</h2>
+   <p>This fictional courtyard is a study in camera movement. The numbered plan shows the same four viewpoints as the walk.</p>
+   <ol><li>Start outside the timber canopy.</li><li>Face the court from the passage.</li><li>Pass the near corner of the pool.</li><li>Turn towards the hills.</li></ol>
+   <a href="#top">Return to the entrance ↑</a>
+  </div>
+  <svg viewBox="0 0 400 460" role="img" aria-labelledby="drawing">
+   <title id="drawing">Courtyard route from viewpoint one below the canopy to viewpoint four left of the pool. Schematic plan.</title>
+   <g transform="translate(200 144) scale(22)" stroke="#3c463c" stroke-width=".065" fill="none">
+    <path d="M-6.2 4V-5.65H6.2V4" stroke-width=".28"/>
+    <path d="M-1.48-5.65H2.25" stroke="#ad481d" stroke-width=".32"/>
+    <path d="M-6.2 3.65H-2.6V6.5H-6.2zM1.85 3.65H6.2V5.36H1.85z" fill="#c69774"/>
+    <path d="M-6-4.87H-3.1V-2.6H-6M-5.4-4.87v2.27m.58 0v-2.27m.58 0v2.27m.58 0v-2.27"/>
+    <rect x="1.1" y="-5.3" width="4.78" height="7.9" fill="#91b7b0"/>
+    <path d="M-2.6 5.4H3.8V8.28H-2.6z" fill="none" stroke-dasharray=".22 .15"/>
+    <path d="M-1.64 12.2C-1 8.8-.8 8-.64 6.33S-.35 4-.38 2.61S-1.2 .1-2.76-.62" stroke="#a63f19" stroke-width=".13"/>
+   </g>
+   <g font-family="Manrope,sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#182924">
+    <text x="277" y="118">Pool</text><text x="282" y="300">Canopy</text>
+    <g transform="translate(164 412)"><circle r="16"/><text fill="white" y="6">1</text></g>
+    <g transform="translate(186 283)"><circle r="16"/><text fill="white" y="6">2</text></g>
+    <g transform="translate(192 201)"><circle r="16"/><text fill="white" y="6">3</text></g>
+    <g transform="translate(139 130)"><circle r="16"/><text fill="white" y="6">4</text></g>
+   </g>
+  </svg>
+ </div>
+</section>
+</main>
+<footer class="footer shell"><a href="apply.html">How to apply</a><span>Website Design Studio &nbsp; / &nbsp; Example 02</span><a href="index.html">Explore the lamp <span class="arrow" aria-hidden="true"></span></a><a href="brief.html">Create a brief <span class="arrow" aria-hidden="true"></span></a></footer>
+</body>
+</html>

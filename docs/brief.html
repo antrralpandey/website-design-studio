@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#faf8f2">
+<meta name="description" content="Build a local, industry-specific brief for a design agent. Choose the business, audience, goal, art direction and level of motion.">
+<title>Brief builder — Website Design Studio</title>
+<link rel="stylesheet" href="studio.css">
+<link rel="stylesheet" href="brief.css">
+<script defer src="industries.js"></script>
+<script defer src="brief.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#result">Skip to prompt</a>
+<header class="mast shell">
+ <a class="brand" href="#top" aria-label="Website Design Studio">
+  <svg viewBox="0 0 40 40" aria-hidden="true" fill="currentColor"><path d="M1 1h11v21h-11zM1 25h11v14h-11zM15 1h24v10H15zM15 14h12v25H15zM30 14h9v25h-9z"/></svg>Design Studio
+ </a>
+ <nav aria-label="Examples"><a href="apply.html">How to apply</a><a href="courtyard.html">House tour</a></nav>
+ <a href="index.html" class="kit">Lamp demo <span class="arrow" aria-hidden="true"></span></a>
+</header>
+<main class="shell">
+ <div class="head">
+  <h1>Design brief<span>.</span></h1>
+  <p>Pick a business and describe its customers. Copy the finished prompt into your design agent with the skill attached.</p>
+ </div>
+ <noscript>This tool needs JavaScript. You can also copy a starter prompt from the examples folder in the ZIP.</noscript>
+ <p id="problem" role="alert" hidden>Industry data unavailable. Extract the entire ZIP and reopen this page.</p>
+ <div class="builder" hidden>
+  <form id="settings" autocomplete="off">
+   <div class="topline"><h2 class="label">01 &nbsp; / &nbsp; Project</h2><button type="reset" id="clear">Reset fields</button></div>
+   <div class="fields">
+    <label>Business type<select id="industry"></select></label>
+    <label>Brand name<input id="brand" maxlength="90" placeholder="e.g. Loom House"></label>
+    <label class="full">Audience, place &amp; languages<input id="market" maxlength="170" placeholder="e.g. Surat shoppers, Gujarati and English"></label>
+    <label class="full">Main visitor action<input id="goal" maxlength="180" placeholder="e.g. Compare fabrics and book a store visit"></label>
+    <label>Deliverable<select id="scope">
+     <option value="build">Responsive website</option><option value="research">Research &amp; themes</option>
+     <option value="design">Design &amp; graphics</option><option value="redesign">Existing site redesign</option>
+     <option value="app">Full-stack app</option><option value="audit">UI/UX review</option>
+    </select></label>
+    <label>Motion<select id="motion">
+     <option value="fit">Choose by task</option><option value="still">No animation</option>
+     <option value="micro">Light interactions</option><option value="object">Three.js product view</option>
+     <option value="story">Cinematic scroll</option><option value="room">3D space walkthrough</option>
+    </select></label>
+    <label class="full">Art direction &amp; constraints<textarea id="style" rows="2" maxlength="600" placeholder="Keep our maroon logo, use original weave photos and preserve existing URLs."></textarea></label>
+    <label>Agent reply<select id="language">
+     <option>English</option><option>Hinglish</option><option>Hindi</option><option>Gujarati</option>
+    </select></label>
+    <a class="jump" href="#result">View prompt ↓</a>
+   </div>
+   <p class="privacy">Everything stays in this tab. Leave out confidential details.</p>
+  </form>
+  <section id="result" aria-labelledby="prompt-title" tabindex="-1">
+   <div class="topline"><h2 class="label" id="prompt-title">02 &nbsp; / &nbsp; Agent prompt</h2><span class="label" id="count"></span></div>
+   <h3 id="topic"></h3>
+   <textarea aria-labelledby="prompt-title" id="output" rows="12" readonly spellcheck="false"></textarea>
+   <div class="buttons"><button type="button" id="copy" class="primary">Copy prompt <span class="copyicon" aria-hidden="true"></span></button><button type="button" id="save">Save .txt</button></div>
+   <p id="feedback" role="status" aria-live="polite"></p>
+  </section>
+ </div>
+</main>
+<footer class="footer shell"><a href="apply.html">How to apply</a>
+ <span>Website Design Studio &nbsp; / &nbsp; Brief builder</span><a href="courtyard.html">3D house tour <span class="arrow" aria-hidden="true"></span></a><a href="index.html">Explore the lamp <span class="arrow" aria-hidden="true"></span></a><a href="#top">Back to top ↑</a>
+</footer>
+</body>
+</html>

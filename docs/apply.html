@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#faf8f2">
+<title>How to apply the skill · Website Design Studio</title>
+<meta name="description" content="Install Website Design Studio or use one Markdown file. Copy a prompt for your agent, try responsive projects and inspect test evidence.">
+<meta property="og:title" content="Website Design Studio • How to apply">
+<meta property="og:image" content="https://antrralpandey.github.io/website-design-studio/proof/courtyard.jpg">
+<link rel="stylesheet" href="studio.css">
+<link rel="stylesheet" href="apply.css">
+<script defer src="apply.js"></script>
+</head>
+<body id="top">
+<a href="#install" class="skip">Skip to instructions</a>
+<header class="shell mast">
+ <a class="brand" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true" fill="currentColor"><path d="M1 1h11v21h-11zM1 25h11v14h-11zM15 1h24v10H15zM15 14h12v25H15zM30 14h9v25h-9z"/></svg>Design Studio</a>
+ <nav aria-label="Page"><a href="#install">Setup</a><a href="#prompts">Prompts</a><a href="#projects">Projects</a><a href="#proof">Tests</a></nav>
+ <a class="kit" href="https://github.com/antrralpandey/website-design-studio">GitHub <span class="arrow" aria-hidden="true"></span></a>
+</header>
+<main>
+<section class="shell welcome">
+ <div>
+  <p class="label stamp">Website Design Studio &nbsp; / &nbsp; Agent guide</p>
+  <h1>How to apply <br>the skill<span>.</span></h1>
+  <p class="desc">Give your AI agent a business brief, choose a visual direction and test the result on real tasks.</p>
+  <div class="go"><a href="#install" class="ink">Get started ↓</a><a href="brief.html">Build a prompt <span aria-hidden="true" class="arrow"></span></a></div>
+ </div>
+ <figure class="feature">
+  <a href="courtyard.html" id="openShot"><img src="proof/courtyard.jpg" width="1440" height="900" alt="Court House demo with its interactive camera controls" fetchpriority="high" id="featured"></a>
+  <figcaption><a id="demoLink" href="courtyard.html" aria-live="polite">01 / Court House · Open demo</a>
+   <div role="group" aria-label="Example screenshots" id="shots" hidden>
+    <button aria-pressed="true" aria-label="Show courtyard">01</button>
+    <button aria-pressed="false" aria-label="Show saree store">02</button>
+    <button aria-pressed="false" aria-label="Show 3D lamp">03</button>
+   </div>
+  </figcaption>
+ </figure>
+</section>
+<div class="shell">
+<section class="piece" id="install">
+ <div class="step"><p class="label stamp">01 &nbsp; / &nbsp; Setup</p><h2>Choose a method.</h2><p>Pick one. The chat download includes all seven guides. The project install also includes a viewport audit script.</p></div>
+ <div class="flow">
+  <h3>With an attachment</h3>
+  <p>Download the single file, attach it to your agent and paste a project prompt from step 2. For another chat, attach it again if needed.</p>
+  <a class="lineLink" download="SKILL.md" href="website-design-studio.md">Download SKILL.md ↓</a>
+  <h3>With a coding agent</h3>
+  <p>Open your project first. Paste this request into an agent that can read your files and run commands.</p>
+  <div class="snippet"><p id="setupText">Install the website-design-studio skill from https://github.com/antrralpandey/website-design-studio in this project. Inspect the skill and use the installation method supported by this agent. Keep the references, scripts and agents folders together. Preserve existing skills. Verify discovery, report the installation path and show how to invoke it. If installation is unavailable, tell me how to use the single Markdown file instead.</p>
+   <button data-copy="setupText" hidden>Copy install prompt</button>
+  </div>
+  <details><summary>Terminal and manual installation</summary>
+   <p>With Node.js 22.20 or newer, open a terminal in your project. Review the source, run this command and select your agent if prompted.</p>
+   <div class="snippet"><code id="cmd">npx skills add antrralpandey/website-design-studio --skill website-design-studio</code><button data-copy="cmd" hidden>Copy command</button></div>
+   <p>Run <code>npx skills list</code> in the same project. Check for <code>website-design-studio</code> and restart your agent if needed.</p>
+   <a class="lineLink" href="https://github.com/antrralpandey/website-design-studio/archive/refs/heads/main.zip">Download repository ZIP ↓</a>
+   <p>For manual setup, extract the ZIP. Copy the full <code>skills/website-design-studio/</code> folder into your agent’s supported skills directory. For a project using <code>.agents/skills/</code>, the entry point is <code>.agents/skills/website-design-studio/SKILL.md</code>.</p>
+   <a class="lineLink" href="https://github.com/vercel-labs/skills">Check Skills CLI instructions <span class="arrow" aria-hidden="true"></span></a>
+  </details>
+ </div>
+</section>
+<section class="piece" id="prompts">
+ <div class="step"><p class="label stamp">02 &nbsp; / &nbsp; Brief</p><h2>Prompt your agent.</h2><p>Swap the example brand for your own. Attach your catalogue, logo or current site and name anything the agent must keep.</p><a class="lineLink" href="brief.html">Build a custom brief <span class="arrow" aria-hidden="true"></span></a></div>
+ <div class="flow">
+  <h3>A first project in Hinglish</h3>
+  <div class="snippet dark"><p id="hindi" lang="hi-Latn">Website Design Studio use karke meri saree shop ke liye mobile-first website banao. Pehle local customers aur similar stores research karo. Sources ke links do. Teen alag layouts compare karke ek choose karo. Product page par drape, pallu, fabric aur blouse piece dikhana. Fall aur pico select karne par total update ho. Last piece sold hone par bag ka behaviour test karo. Phone, tablet, laptop aur desktop ke screenshots aur test results do. Abhi publish mat karna.</p>
+   <button data-copy="hindi" hidden>Copy Hinglish prompt</button>
+  </div>
+  <details open><summary>English · 3D product viewer</summary>
+   <div class="snippet"><p id="objectPrompt">Use Website Design Studio to design and build a responsive product page for a fictional table lamp. Compare three visual directions and justify your choice. Create a Three.js model with a brass dial and three finishes. Let me rotate it, inspect the diffuser and turn the light off. Load 3D on request. Keep a still gallery for devices without WebGL. Test keyboard, touch, reverse scroll and reduced motion. Show screenshots and report failures. Keep the build local.</p>
+    <button data-copy="objectPrompt" hidden>Copy product prompt</button></div>
+  </details>
+  <details><summary>English · Real estate walkthrough</summary>
+   <div class="snippet"><p id="housePrompt">Use Website Design Studio for a fictional courtyard house. Build an architectural portfolio page with a numbered floor plan. Guide the camera under a canopy, through a court, past a pool and toward a circular opening. Keep the camera at eye level and test the route against the walls. Support native scroll, direct view buttons, stills and reduced motion. Show the route and the first and last frames. Keep it local.</p><button data-copy="housePrompt" hidden>Copy walkthrough prompt</button></div>
+  </details>
+  <details><summary>English · Full-stack vendor form</summary>
+   <div class="snippet"><p id="appPrompt">Use Website Design Studio to build a local tile supplier quote form. Use two sample products with pack sizes of four and six. Save valid requests in SQLite. Keep invalid quantities editable and explain the correct pack multiple. Show that an identical retry returns the same request ID and a changed quantity creates a new request. Test small screens and server validation. Do not contact a supplier or collect personal information.</p><button data-copy="appPrompt" hidden>Copy full-stack prompt</button></div>
+  </details>
+ </div>
+</section>
+<section class="projects" id="projects">
+ <p class="label stamp">03 &nbsp; / &nbsp; Working examples</p>
+ <h2>Try the results.</h2>
+ <p>These are actual browser captures of fictional projects. Use the controls to reproduce each result. The prompts describe how to request similar work.</p>
+ <div class="gallery">
+  <article><a href="textile.html"><img src="proof/anjali.jpg" alt="Saree with fall and pico selected, showing ₹8,750" loading="lazy" width="1440" height="900"></a>
+   <h3>Anjali · Saree store</h3><p>Choose Fall &amp; pico. The price changes from ₹8,400 to ₹8,750. Add the piece, then simulate a sell-out. The bag clears. The product illustration is AI-generated.</p>
+   <div class="links"><a href="textile.html">Open store</a><a href="proof/bag.jpg">Mobile bag capture</a></div></article>
+  <article><a href="index.html"><img src="proof/mira.jpg" alt="Mira lamp with the moss finish and 3D controls active" loading="lazy" width="1440" height="900"></a>
+   <h3>Mira · Product viewer</h3><p>Select Moss, choose Explore in 3D, then Light. Change the lamp state, rotate it and use Escape to return to the poster.</p>
+   <div class="links"><a href="index.html">Open lamp</a><a href="proof/diffuser.jpg">Diffuser capture</a></div></article>
+  <article><a href="courtyard.html"><img src="proof/courtyard.jpg" alt="The starting viewpoint of the architectural tour" loading="lazy" width="1440" height="900"></a>
+   <h3>Court House · Walkthrough</h3><p>Start the 3D walk and scroll from Entry to Hills. On narrow screens, use the four view buttons. Compare the route with the plan.</p>
+   <div class="links"><a href="courtyard.html">Open tour</a><a href="proof/hills.jpg">Last frame</a></div></article>
+  <article><a href="proof/quote.jpg"><img src="proof/quote.jpg" alt="Tile desk returning a saved request ID for the repeated order of eighteen sample tiles" loading="lazy" width="1440" height="900"></a>
+   <h3>Tile desk · Local server</h3><p>With Node 24, run <code>npm run quote</code> from the extracted repo. Choose Chalk. Try 8 tiles, then 18, then repeat 18. The repeated request keeps its ID. The database resets when the process stops.</p>
+   <div class="links"><a href="https://github.com/antrralpandey/website-design-studio/tree/main/examples/quote">View source</a><a href="proof/quote.jpg">Result capture</a></div></article>
+ </div>
+</section>
+<section class="piece" id="proof">
+ <div class="step"><p class="label stamp">04 &nbsp; / &nbsp; Evidence</p><h2>Check the work.</h2><p>Test your own build too. A nice first screen can still hide a broken form or a missing mobile action.</p></div>
+ <div class="flow">
+  <h3>Reproduce the checks</h3><p>Download the repository. Run these commands at the project root with Node 24 and a WebGL 2 capable Chromium environment.</p>
+  <div class="snippet"><pre id="tests">npm ci
+npm run build
+npm test
+npm run test:rail
+npm run test:quote
+npx playwright install chromium
+npm run test:browser</pre><button data-copy="tests" hidden>Copy test commands</button></div>
+  <p>Review the screenshots and JSON in <code>reports/</code>. The published run used headless Chromium with simulated viewports. Real-device and cross-browser testing remain separate checks.</p>
+  <div class="links"><a href="https://github.com/antrralpandey/website-design-studio/blob/main/examples/verification.md">Read test report</a><a href="https://github.com/antrralpandey/website-design-studio/tree/main/tests">Inspect tests</a></div>
+ </div>
+</section>
+</div>
+</main>
+<footer class="shell footer"><a href="https://github.com/antrralpandey">By Antrral Pandey</a><a href="brief.html">Create a brief <span class="arrow" aria-hidden="true"></span></a><a href="#top">Back to top ↑</a></footer>
+<div role="status" id="copied"></div>
+</body>
+</html>

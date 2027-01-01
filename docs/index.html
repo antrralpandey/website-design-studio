@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An interactive table lamp study. Explore three finishes, turn the light on and off and follow the details in a guided Three.js product walkthrough.">
+<meta name="theme-color" content="#faf8f2">
+<title>Mira 01 — Orim lighting study</title>
+<link rel="stylesheet" href="studio.css">
+<link rel="preload" href="fonts/italiana.woff2" as="font" type="font/woff2" crossorigin>
+<script src="tour.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#specs">Skip to dimensions</a>
+<header class="mast shell">
+ <a class="brand" href="#top" aria-label="Orim home"><svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M3 24a21 21 0 0 1 42 0zM22 26h4v11l9 4v2H13v-2l9-4z"/></svg>Orim</a>
+ <nav aria-label="Product"><a href="#details">Design story</a><a href="#specs">Dimensions</a><a href="courtyard.html">House tour</a></nav>
+ <a class="kit" href="brief.html">Brief builder <span class="arrow" aria-hidden="true"></span></a>
+</header>
+<main>
+<div id="walk" class="shell walk">
+ <section class="intro" aria-labelledby="mira">
+  <div class="title">
+   <p class="label overline"><span></span><b>Object study <i>/</i> Table light</b></p>
+   <h1 id="mira">Mira<sup>01</sup></h1>
+  </div>
+  <div class="config">
+    <p class="standfirst">A quiet pool of light for the edge of a desk. A spun shade sits on a column of fluted brass.</p>
+    <fieldset id="finishes" hidden>
+     <legend>Finish &nbsp; <strong id="finish">Poppy</strong></legend>
+     <div class="swatches">
+      <label><input type="radio" name="finish" value="poppy" checked><i></i><span>Poppy</span></label>
+      <label><input type="radio" name="finish" value="moss"><i></i><span>Moss</span></label>
+      <label><input type="radio" name="finish" value="chalk"><i></i><span>Chalk</span></label>
+     </div>
+    </fieldset>
+    <div class="actions">
+     <button type="button" id="launch" class="primary" aria-controls="viewer" hidden>Explore in 3D</button>
+     <a class="story" href="#details">The story <span aria-hidden="true">↓</span></a>
+    </div>
+    <small id="notice" role="status" aria-atomic="true"></small>
+    <noscript><p>Static edition in Poppy. All three details and dimensions are below.</p></noscript>
+  </div>
+ </section>
+ <section class="stage" id="viewer" aria-label="Mira lamp views">
+   <div class="stagehead label"><span id="chapter">01 &nbsp; / &nbsp; Overview</span><a href="#specs">Skip tour ↓</a></div>
+   <div class="window">
+    <img id="poster" src="media/mira-poppy.webp" fetchpriority="high" alt="Poppy red lamp with a domed shade, fluted brass stem and circular base" width="1843" height="921">
+    <canvas id="model" aria-label="Interactive lamp. Use the view and rotation controls below." hidden></canvas>
+   </div>
+   <div class="base">
+    <div id="caption"><span class="label">M–01</span><span>Ø 31.3 cm &nbsp; × &nbsp; H 35.1 cm</span></div>
+    <div id="tools" hidden>
+     <div class="views" role="group" aria-label="Camera view">
+       <button data-view="0" aria-pressed="true">Whole</button><button data-view="1" aria-pressed="false">Shade</button><button data-view="2" aria-pressed="false">Light</button><button data-view="3" aria-pressed="false">Dial</button>
+     </div>
+     <div class="row" role="group" aria-label="3D controls">
+      <button id="left" aria-label="Rotate left" title="Rotate left">↶</button>
+      <button id="right" aria-label="Rotate right" title="Rotate right">↷</button>
+      <button id="light" aria-pressed="true">Lamp on</button>
+      <button id="reset">Reset</button>
+      <button id="close">Exit 3D</button>
+     </div>
+    </div>
+   </div>
+ </section>
+ <div id="details" class="details">
+  <article data-chapter="1"><p class="label">02 &nbsp; / &nbsp; Silhouette</p><h2>One curve.</h2><p>The shade begins at a small brass cap and widens to a rolled lip. A fine brass edge traces the opening.</p><img src="media/detail-1.webp" width="1303" height="1303" alt="Red dome and rolled brass rim in the Poppy finish" loading="lazy"></article>
+  <article data-chapter="2"><p class="label">03 &nbsp; / &nbsp; Diffuser</p><h2>Soft below.</h2><p>A shallow opal disc sits just inside the rim. Seen from a chair, the disc hides the source and sends light down to the page.</p><img src="media/detail-2.webp" width="1303" height="1303" alt="Close view looking up at the opal disc in Poppy" loading="lazy"></article>
+  <article data-chapter="3"><p class="label">04 &nbsp; / &nbsp; Detail</p><h2>Within reach.</h2><p>The ridges of the brass column repeat on a small dial near the front of the base. The cable leaves from the back.</p><img src="media/detail-3.webp" width="1303" height="1303" alt="Ribbed dial, base and cable route of the Poppy model" loading="lazy"></article>
+ </div>
+</div>
+<section class="specs" id="specs" tabindex="-1">
+ <div class="shell spec-grid">
+  <div><p class="label">Mira &nbsp; / &nbsp; 01</p><h2>In detail.</h2><p>Designed as a fictional product study. Dimensions describe the digital model. The close-up stills show Poppy.</p></div>
+  <dl>
+   <div><dt>Height</dt><dd>35.1 cm</dd></div><div><dt>Shade diameter</dt><dd>31.3 cm</dd></div>
+   <div><dt>Base diameter</dt><dd>18.2 cm</dd></div><div><dt>Materials</dt><dd>Painted metal, brass, opal glass</dd></div>
+   <div><dt>Selected finish</dt><dd id="selection">Poppy</dd></div>
+  </dl>
+ </div>
+</section>
+</main>
+<footer class="shell footer"><a href="apply.html">How to apply</a><span>Website Design Studio &nbsp; / &nbsp; Example 01</span><a href="courtyard.html">3D house tour <span class="arrow" aria-hidden="true"></span></a><a href="brief.html">Create a website brief <span class="arrow" aria-hidden="true"></span></a><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>

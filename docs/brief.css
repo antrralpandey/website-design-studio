@@ -1,0 +1,45 @@
+:root{--pine:#18382f;--lime:#e0efb2;--rule:#908c80}
+.shell{max-width:1420px}
+.mast{height:clamp(72px,6.25vw,95px)}
+.mast .brand{font-size:clamp(1.4rem,2vw,2rem);letter-spacing:-.055em}
+.brand svg{width:1.13em;height:1.13em}
+.head{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;margin:clamp(1.8rem,2.85vw,3.25rem) 0}
+.head h1{font-size:clamp(4.25rem,8vw,8.25rem);margin:0 0 0 -.04em;line-height:1.04;letter-spacing:-.03em;word-spacing:.09em}
+h1 span,.topline h2{color:var(--red)}
+.head p{width:min(38%,39ch);font-size:clamp(1rem,1.2vw,1.3rem);color:var(--muted);letter-spacing:-.012em}
+.builder{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);align-items:start;gap:clamp(1.75rem,6vw,6rem);margin-bottom:3.5rem}
+.topline,.buttons{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+.topline{justify-content:space-between;min-height:44px}
+form .topline{border-block:1px solid var(--line);margin-bottom:1.25rem}
+#clear,#save,.jump{padding-inline:0;text-decoration:underline;text-underline-offset:.3em}
+#clear:hover,.jump:hover{color:var(--red)}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.15rem 1.25rem}
+label{display:grid;min-width:0;grid-template-columns:minmax(0,1fr);font-size:.88rem;font-weight:750;gap:.35rem}
+.full{grid-column:1/-1}
+input,select,textarea{display:block;min-height:48px;max-width:100%;width:100%;min-width:0;font-size:1rem;line-height:1.5;font-weight:550;background:#fffefa;padding:.65rem .75rem;border:1px solid var(--rule);border-radius:3px}
+select{padding-right:1.5rem;text-overflow:ellipsis}
+textarea{resize:vertical}
+::placeholder{color:#726e67;opacity:1;font-weight:450}
+.jump{display:flex;justify-content:center;align-items:center;min-height:48px;font-size:.94rem;align-self:end;font-weight:700}
+.privacy{margin-top:1.15rem;color:var(--muted);font-size:.85rem}
+#result{position:sticky;top:1.25rem;scroll-margin-top:1rem;padding:clamp(1.2rem,2.8vw,3.25rem);background:var(--pine);color:#fffdf2;border-radius:4px;min-width:0}
+#result .topline{border-bottom:1px solid #ffffff54;padding-bottom:1.25rem;min-height:0}
+#result .label{color:var(--lime)}
+#topic{font-family:Italiana,Georgia,serif;font-size:clamp(2.6rem,3.6vw,4.5rem);letter-spacing:-.017em;line-height:1.12;margin:1.5rem 0 1.35rem;font-weight:400;overflow-wrap:anywhere}
+#output{font-family:Manrope,sans-serif;line-height:1.68;background:none;color:#f3efdf;font-weight:480;border:none;border-radius:0;min-height:12rem;height:clamp(14rem,28svh,26rem);scrollbar-color:#abbca6 #22493d;padding:0 14px 0 0;overflow-wrap:anywhere;resize:vertical}
+#result :focus-visible{outline-color:var(--lime)}
+#result ::selection{color:var(--pine);background:var(--lime)}
+.buttons{margin-top:1.6rem;gap:1.85rem}
+#copy{color:var(--pine);background:var(--lime);min-height:50px;gap:1rem}
+#copy:hover{background:white}#save:hover{color:var(--lime)}
+.copyicon{border:1.5px solid;border-radius:2px;width:.83em;height:.94em;position:relative;margin-bottom:4px}
+.copyicon::after{content:"";position:absolute;bottom:-5px;left:-5px;width:80%;height:80%;border:solid currentColor;border-width:0 0 1.5px 1.5px;border-radius:0 0 0 2px}
+#feedback{color:var(--lime);font-size:.88rem}
+#feedback:not(:empty){margin-top:1rem}
+.footer{border-top:1px solid var(--line)}
+@media(max-height:800px){#result{position:relative;top:0}}
+@media(max-width:1050px){.builder{gap:2rem}.fields{gap:1rem}.head p{width:41%}#result{padding:1.6rem}}
+@media(max-width:900px){.builder{grid-template-columns:1fr;gap:2rem}#result{position:relative;top:0}#output{height:22rem}.head h1{font-size:8.2vw}.head p{width:46%;font-size:1rem}}
+@media(max-width:660px){.head{display:block;margin:2rem 0 1.65rem}.head h1{font-size:13.6vw}.head p{width:auto;max-width:41ch;margin-top:1rem}.fields{gap:1rem .7rem}.mast .brand{font-size:1.28rem}.mast .kit{font-size:.82rem;gap:.45rem}.builder{margin-bottom:2rem}#result{padding:1.3rem}#result .topline{gap:.55rem}#topic{font-size:2.55rem}#output{height:18rem}.buttons{gap:1.25rem}#copy{padding-inline:1.2rem}}
+@media(max-width:520px){.fields{display:flex;flex-direction:column}.jump{width:100%;background:var(--field);text-decoration:none}}
+@media(max-width:360px){.buttons{gap:.8rem}#copy{padding-inline:1rem;font-size:.88rem;gap:.55rem}#result{padding:1rem}#result .label{font-size:.66rem}}

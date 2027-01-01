@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anjali — Sindoor saree · sample storefront</title>
+<meta name="description" content="An interactive saree product page with fabric close-ups, stitch options, an editable local bag and a simulated last-piece sale.">
+<link rel="stylesheet" href="studio.css">
+<link rel="stylesheet" href="textile.css">
+<script defer src="textile.js"></script>
+</head>
+<body>
+<a href="#item" class="skip">Skip to product</a>
+<header>
+ <a class="atelier" href="#item"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M16 1 31 16 16 31 1 16zM16 7l9 9-9 9-9-9zM16 12l4 4-4 4-4-4zM16 1v30M1 16h30"/></svg> Anjali</a>
+ <a class="how" href="apply.html#projects">Studio guide</a>
+ <button id="bagView" aria-controls="bag" hidden>Bag (0)</button>
+</header>
+<main>
+ <section class="photo" aria-label="Saree views">
+  <div class="crop" data-focus="0"><img width="1122" height="1402" alt="Crimson saree with small gold geometric motifs and a blue and gold border, draped on sandstone" src="media/anjali.webp" fetchpriority="high"></div>
+  <div class="choose" role="group" aria-label="Detail view" hidden>
+   <button aria-pressed="true">Drape</button><button aria-pressed="false">Weave</button><button aria-pressed="false">Border</button>
+  </div>
+ </section>
+ <section class="info" id="item">
+  <p class="label">Silk collection &nbsp; / &nbsp; 01</p>
+  <h1>Sindoor</h1>
+  <p class="sub">Vermilion silk saree</p>
+  <p id="price">₹8,400</p>
+  <p class="introtext">Small gold diamonds cross a vermilion field. An indigo border frames each fold, ending in a row of silk tassels.</p>
+  <div id="options" hidden>
+   <fieldset>
+    <legend>Choose a finish</legend>
+    <label><input type="radio" name="finish" checked value="standard">As woven <span>Included</span></label>
+    <label><input type="radio" name="finish" value="hem">Fall &amp; pico <span>+ ₹350</span></label>
+   </fieldset>
+   <button id="add" class="order">Add to bag</button>
+   <p id="notice" role="status">One piece in this sample catalogue.</p>
+  </div>
+  <details open><summary>Fabric &amp; measurements</summary><p>Silk blend · 5.5 m × 1.12 m. Includes a separate 80 cm unstitched blouse piece. The close-ups use the same illustration.</p></details>
+  <details><summary>Care &amp; dispatch</summary><p>Sample policy for this demo. Allow 2 days for dispatch, plus 3 days for the finished hem. Dry clean only. No real orders are taken.</p></details>
+  <noscript>Bag controls require JavaScript. This sample does not take orders.</noscript>
+ </section>
+</main>
+<footer><p>Fictional store · AI-generated product illustration · No checkout</p><button id="stock" hidden>Simulate sold out</button><a href="brief.html">Build your brief</a></footer>
+<dialog id="bag" aria-labelledby="bagtitle">
+ <div class="heading"><h2 id="bagtitle">Your bag</h2><button id="close">Close</button></div>
+ <p id="empty">Your bag is empty.</p>
+ <div id="line" hidden>
+  <img src="media/anjali.webp" alt="Vermilion saree with indigo and gold border" width="1122" height="1402">
+  <div><strong>Sindoor</strong><p id="detail"></p><button id="remove">Remove</button></div>
+ </div>
+ <p id="total"></p>
+ <p>Local preview only. Refresh to start again.</p>
+ <button class="order" id="back">Return to saree</button>
+</dialog>
+</body>
+</html>

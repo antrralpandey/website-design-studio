@@ -59,3 +59,43 @@ export function move(from,to,draw,ms=780){
   step(start);
   return ()=>cancelAnimationFrame(frame);
 }
+
+// No WebGL context is required for this mode. Do not interpolate pixels
+// between poses. Pick the closest frame, and crop only for zoom or pan.
+export async function createFrames(canvas,type){
+  const sheet=await decode(type+'-frames');
+  const ctx=canvas.getContext('2d');
+  if(!ctx)throw Error('Canvas unavailable');
+  const [cols,rows]=type==='lamp'?[6,6]:type==='court'?[4,3]:[5,2];
+  const tw=sheet.naturalWidth/cols,th=sheet.naturalHeight/rows;
+  function draw(column,row,zoom=1,pan=0){
+    const w=canvas.clientWidth,h=canvas.clientHeight;
+    if(!w||!h)return;
+    const ratio=Math.min(1.75,window.devicePixelRatio||1);
+    const dw=Math.round(w*ratio),dh=Math.round(h*ratio);
+    if(canvas.width!==dw||canvas.height!==dh){canvas.width=dw;canvas.height=dh}
+    const factor=(type==='lamp'?Math.min(dw/tw,dh/th):Math.max(dw/tw,dh/th))*zoom;
+    const sw=Math.min(tw,dw/factor),sh=Math.min(th,dh/factor);
+    ctx.fillStyle='#24180f';ctx.fillRect(0,0,dw,dh);ctx.imageSmoothingQuality='high';
+    ctx.drawImage(sheet,tw*column+(tw-sw)*(.5-pan),th*row+(th-sh)*.5,sw,sh,
+      (dw-sw*factor)/2,(dh-sh*factor)/2,sw*factor,sh*factor);
+  }
+  return {
+    stills:true,
+    render(state,lens,pan=0){
+      if(type==='court'){
+        const index=state<.215?0:state<.565?1:state<.85?2:3;
+        draw(index,[24,35,50].indexOf(lens),1+Math.abs(pan)*.58,pan*1.6);return;
+      }
+      if(type==='silk'){
+        draw(2+Math.round(state.angle/.30543),state.light,state.zoom);return;
+      }
+      const pose=Math.round(state.progress);
+      const column=pose||((state.angle<-.24)?4:state.angle>.24?5:0);
+      const row=['poppy','moss','chalk'].indexOf(state.finish)*2+Number(!state.light);
+      draw(column,row,state.zoom);
+      return Math.round([68,85,58,88][pose]*state.zoom);
+    },
+    dispose(){ctx.clearRect(0,0,canvas.width,canvas.height);sheet.removeAttribute('src')}
+  };
+}

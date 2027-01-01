@@ -1,7 +1,7 @@
 // An original rotational solid, expressed in model units. One unit represents 10 cm.
 import * as T from 'three';
 import {surface,seeded,freeScene} from './surfaces.js';
-export {studioAtlas,silkSample,move} from './surfaces.js';
+export {studioAtlas,silkSample,move,createFrames} from './surfaces.js';
 
 export const colours = {poppy:0xc4250b, moss:0x246049, chalk:0xe6d3b1};
 const p = Math.PI;

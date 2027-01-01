@@ -50,3 +50,21 @@ h2{font-size:clamp(3rem,5vw,5.8rem);letter-spacing:-.033em}
  .status{gap:.35rem;font-size:.8rem;align-items:flex-start;flex-direction:column}
  .stops article{padding-block:1.7rem}.stops h2{font-size:2.9rem}.footer{font-size:.8rem}
 }
+.viewport{position:relative;overflow:hidden}
+.viewport canvas{cursor:grab}
+.viewport canvas:active{cursor:grabbing}
+#optics{position:absolute;inset:0 0 auto;padding:14px;display:flex;align-items:center;justify-content:space-between;gap:5px;background:linear-gradient(#15100c6b,transparent);pointer-events:none}
+.focals,#reframe{pointer-events:auto;background:#161911df;color:#fffcf4;border:1px solid #ffffff70;border-radius:4px;display:flex;align-items:center}
+#optics button{font:400 .78rem DMMono,monospace;min-height:44px}
+#optics button[aria-pressed=true],#optics button:hover{background:#fff1d9;color:var(--paper)}
+#optics button:focus-visible{outline-color:#fff;outline-offset:2px}
+@media(max-width:740px){
+ #optics{padding:8px}
+ #optics button{font-size:.7rem;padding:3px 9px}
+ .lead h1 br{display:none}
+ .lead h1{font-size:clamp(2.7rem,13.3vw,4.7rem)}
+ .lead h1 span{letter-spacing:-.1em}
+ .lead .label{font-size:.68rem}
+ .lead p:not(.label){font-size:.94rem}
+ .lead{gap:.5rem}
+}

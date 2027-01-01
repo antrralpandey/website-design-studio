@@ -7,6 +7,9 @@
   const alt=[still.alt,...document.querySelectorAll('.stop img')].map(i=>typeof i==='string'?i:i.alt);
   const follow=matchMedia('(min-width:981px) and (min-height:721px) and (prefers-reduced-motion:no-preference)');
   let engine,walk,position=0,hold=null,frame=0,visible=true;
+  const lenses=[...document.querySelectorAll('[data-lens]')];
+  let lens=24,pan=0,drag=null,cancel=()=>{};
+  const optics=$('optics');
   function label(index){
     $('viewname').textContent='0'+(index+1)+' / '+choices[index].textContent;
     choices.forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i===index)));
@@ -25,11 +28,11 @@
   }
   function draw(){
     frame=0;if(!walk||!visible||document.hidden)return;
-    if(hold!==null&&Math.abs(hold-scrollY)>40)hold=null;
+    if(hold!==null&&Math.abs(hold-scrollY)>40){hold=null;cancel();pan=0}
     if(follow.matches&&hold===null)position=compute();
     const i=Math.min(2,Math.floor(position)),s=engine.viewStops;
     const progress=s[i]+(position-i)*(s[i+1]-s[i]);
-    try{walk.render(progress);label(Math.round(position))}
+    try{walk.render(progress,lens,pan);label(Math.round(position))}
     catch{stop('The live view stopped. Choose a still or retry.')}
   }
   function schedule(){
@@ -37,14 +40,14 @@
   }
   function adapt(){
     if(walk){
-      hold=scrollY;
+      cancel();hold=scrollY;
       position=Math.round(position);
-      $('hint').textContent=follow.matches?'Scroll to walk or pick a view.':'Pick a view. Scroll motion is off.';
+      $('hint').textContent=follow.matches?'Scroll to walk · Drag to look around.':'Drag to look around. Scroll motion is off.';
       schedule();
     }
   }
   function stop(message=''){
-    cancelAnimationFrame(frame);frame=0;
+    cancel();drag=null;optics.hidden=true;cancelAnimationFrame(frame);frame=0;
     walk?.dispose();walk=null;
     document.body.classList.remove('touring');
     canvas.hidden=true;still.hidden=false;
@@ -70,7 +73,8 @@
     try{
       engine=await load();
       if(!canvas.getContext('webgl2',{antialias:true,powerPreference:'low-power'}))throw Error('WebGL unavailable');
-      walk=engine.createWalk(canvas,stop);
+      walk=engine.createWalk(canvas,stop,await engine.studioAtlas());
+      optics.hidden=false;resetOptics();
       document.body.classList.add('touring');
       canvas.hidden=false;still.hidden=true;
       toggle.textContent='Exit 3D';
@@ -81,8 +85,26 @@
   });
   choices.forEach((btn,i)=>btn.addEventListener('click',()=>{
     if(!walk){atRest(i);return}
-    hold=scrollY;position=i;schedule();
+    cancel();hold=scrollY;pan=0;
+    cancel=engine.move(position,i,value=>{position=value;schedule()},680+Math.abs(position-i)*280);
   }));
+  function chooseLens(mm){
+    lens=mm;
+    for(const btn of lenses)btn.setAttribute('aria-pressed',String(Number(btn.dataset.lens)===mm));
+    schedule();
+  }
+  function resetOptics(){pan=0;chooseLens(24)}
+  for(const btn of lenses)btn.addEventListener('click',()=>chooseLens(Number(btn.dataset.lens)));
+  $('reframe').addEventListener('click',resetOptics);
+  canvas.addEventListener('pointerdown',e=>{
+    if(!e.isPrimary||e.button!==0)return;
+    cancel();hold=scrollY;drag={x:e.clientX,origin:pan};canvas.setPointerCapture(e.pointerId);
+  });
+  canvas.addEventListener('pointermove',e=>{
+    if(!drag||!e.isPrimary)return;
+    pan=Math.max(-.29,Math.min(.29,drag.origin+(e.clientX-drag.x)*.0019*24/lens));schedule();
+  });
+  for(const event of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(event,()=>drag=null);
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&walk){stop();toggle.focus()}});
   follow.addEventListener('change',adapt);
   window.addEventListener('resize',schedule,{passive:true});

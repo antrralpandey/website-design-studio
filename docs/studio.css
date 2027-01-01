@@ -141,3 +141,35 @@ dt{color:#d6d2c7}dd{text-align:right;overflow-wrap:anywhere;max-width:62%}
 @media (min-width:901px) and (max-height:680px){
  .stage{aspect-ratio:auto;height:clamp(410px,42vw,630px)}
 }
+
+/* The lamp fills the stage. Keep navigation on a contrast scrim at each edge. */
+.stage{background:#261910}
+.window{inset:0}
+.stagehead,#caption{color:#fff9ef;text-shadow:0 1px 4px #0009}
+.stagehead{background:linear-gradient(180deg,#140c09bd,transparent);padding-bottom:12px}
+.stagehead a:hover{color:#ffce99}
+#caption{background:linear-gradient(0deg,#140b07e6,transparent);padding-top:14px}
+#lens{font:400 .77rem/1.2 DMMono,monospace;color:#fffaf1;background:#20150acc;border:1px solid #ffffff70;padding-inline:.78rem;border-radius:30px}
+#lens:hover,#lens[aria-pressed=true]{background:var(--paper);color:var(--ink)}
+.live .window{inset:0 0 98px}
+.live .stagehead{min-height:65px;padding:8px clamp(10px,1.8vw,25px) 13px}
+.stage :focus-visible{outline-color:#efad60;outline-offset:1px}
+#tools{background:var(--paper)}
+.details img{width:min(100%,23rem)}
+@media(max-width:730px){
+ .live .stage{height:clamp(420px,120vw,610px)}
+ .stagehead,#caption{font-size:.68rem}
+ .live .stagehead{font-size:.64rem;min-height:56px;padding:5px 10px 11px;gap:4px}
+ .live .stagehead a{font-size:.7rem}
+ #lens{font-size:.68rem;padding:0 .53rem}
+ #tools{padding-inline:2px}
+ .details img{width:100%}
+}
+@media(max-width:365px){.live .stagehead{font-size:.61rem;letter-spacing:0}.live .stagehead a{font-size:.65rem}#lens{font-size:.61rem}}
+@media(max-width:1050px),(max-height:840px){
+ .live .window{inset:28px 0 98px}
+ .live .stagehead{background:linear-gradient(#261910 28px,transparent)}
+}
+@media(min-width:901px) and (min-aspect-ratio:19/10){
+ body:not(.live) .stage .window img{object-fit:contain}
+}

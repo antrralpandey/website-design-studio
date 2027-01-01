@@ -9,8 +9,9 @@
   const views = [...document.querySelectorAll('[data-view]')];
   const labels = ['Overview','Shade','Diffuser','Dial'];
   const names = {poppy:'Poppy',moss:'Moss',chalk:'Chalk'};
-  const state = {angle:0,tilt:0,progress:0,light:true,finish:'poppy'};
+  const state = {angle:0,tilt:0,progress:0,light:true,finish:'poppy',zoom:1};
   let scene, handle=0, inView=true, hold=null, drag=null, request=null, opening=false;
+  let cancel=()=>{};
   function applyFinish(value) {
     if(!Object.hasOwn(names,value)) return;
     state.finish=value;
@@ -21,7 +22,7 @@
   }
   function tracked(){return roomy.matches && !motion.matches}
   function preference(){
-    document.body.classList.toggle('reduced',motion.matches);
+    cancel();document.body.classList.toggle('reduced',motion.matches);
     if(scene) {
       hold=null;
       state.progress=0;
@@ -49,9 +50,13 @@
   function frame(){
     handle=0;
     if(!scene || document.hidden || !inView)return;
-    if(hold!==null && Math.abs(scrollY-hold)>36)hold=null;
+    if(hold!==null && Math.abs(scrollY-hold)>36){hold=null;cancel()}
     if(tracked() && hold===null && !drag)state.progress=scrollPosition();
-    try {scene.render(state);syncUI();}
+    try {
+      const lens=scene.render(state);
+      $('lens').textContent=lens+' mm · '+(state.zoom===1?'Zoom +':'Zoom −');
+      $('lens').setAttribute('aria-pressed',String(state.zoom>1));syncUI();
+    }
     catch {exit('The live view stopped. Use the stills or try again.');}
   }
   function schedule(){
@@ -70,12 +75,12 @@
     return request;
   }
   function reset(){
-    Object.assign(state,{angle:0,tilt:0,progress:0,light:true});
+    cancel();Object.assign(state,{angle:0,tilt:0,progress:0,light:true,zoom:1});
     hold=scrollY;drag=null;
     syncUI();schedule();
   }
   function exit(message='',restore=false){
-    cancelAnimationFrame(handle);handle=0;
+    cancel();cancelAnimationFrame(handle);handle=0;$('lens').hidden=true;
     scene?.dispose();scene=null;drag=null;
     document.body.classList.remove('live');
     tools.hidden=canvas.hidden=true;
@@ -92,7 +97,8 @@
     try{
       const engine=await loadViewer();
       if(!canvas.getContext('webgl2',{alpha:true,antialias:true,powerPreference:'low-power'}))throw Error('WebGL 2 unavailable');
-      scene=engine.createStage(canvas,message=>exit(message,true));
+      scene=engine.createStage(canvas,message=>exit(message,true),await engine.studioAtlas());
+      $('lens').hidden=false;
       document.body.classList.add('live');
       tools.hidden=canvas.hidden=false;
       $('caption').hidden=poster.hidden=start.hidden=true;
@@ -110,15 +116,19 @@
   start.addEventListener('click',enter);
   $('close').addEventListener('click',()=>exit('',true));
   $('reset').addEventListener('click',reset);
+  $('lens').addEventListener('click',()=>{state.zoom=state.zoom>1?1:1.42;schedule()});
   $('light').addEventListener('click',()=>{state.light=!state.light;schedule();});
   for(const button of views)button.addEventListener('click',()=>{
-    state.progress=Number(button.dataset.view);hold=scrollY;state.tilt=0;state.angle=0;schedule();
+    cancel();hold=scrollY;state.tilt=0;state.angle=0;state.zoom=1;
+    cancel=window.StudioLamp.move(state.progress,Number(button.dataset.view),value=>{
+      state.progress=value;schedule();
+    },640);
   });
   for(const [id,direction] of [['left',-1],['right',1]])
     $(id).addEventListener('click',()=>{state.angle+=direction*Math.PI/6;schedule()});
   canvas.addEventListener('pointerdown',e=>{
     if(!e.isPrimary||e.button!==0)return;
-    drag={x:e.clientX,y:e.clientY,angle:state.angle,tilt:state.tilt};
+    cancel();drag={x:e.clientX,y:e.clientY,angle:state.angle,tilt:state.tilt};
     canvas.setPointerCapture(e.pointerId);
   });
   canvas.addEventListener('pointermove',e=>{

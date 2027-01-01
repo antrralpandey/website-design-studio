@@ -18,17 +18,33 @@
 </header>
 <main>
  <section class="photo" aria-label="Saree views">
-  <div class="crop" data-focus="0"><img width="1122" height="1402" alt="Crimson saree with small gold geometric motifs and a blue and gold border, draped on sandstone" src="media/anjali.webp" fetchpriority="high"></div>
-  <div class="choose" role="group" aria-label="Detail view" hidden>
-   <button aria-pressed="true">Drape</button><button aria-pressed="false">Weave</button><button aria-pressed="false">Border</button>
+  <div class="crop" data-focus="0">
+   <img id="portrait" width="1122" height="1402" alt="Sindoor saree worn with a high-neck crimson blouse, showing the indigo border across the shoulder" src="media/lookbook.webp" fetchpriority="high">
+   <canvas id="pallu" aria-label="3D pallu detail. Drag sideways or use the angle slider to turn the fabric." hidden></canvas>
+   <button id="magnify" aria-pressed="false" aria-label="Magnify fabric" hidden>
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="m16 16 6 6M6 10h8M10 6v8"/></svg>
+   </button>
+   <div id="lighting" hidden>
+    <button id="sunset" aria-pressed="false">Daylight</button>
+    <button id="macro" aria-pressed="false">Zoom +</button>
+   </div>
+   <div id="orbiter" hidden>
+    <label for="spin">Angle</label><input id="spin" type="range" min="-35" max="35" value="0"><output id="degrees" for="spin">0°</output>
+   </div>
+   <p id="progress" role="status"></p>
   </div>
+  <div class="choose" role="group" aria-label="Detail view" hidden>
+   <button aria-pressed="true">Look</button><button aria-pressed="false">Drape</button><button aria-pressed="false">Border</button><button aria-pressed="false" aria-controls="pallu"><svg aria-hidden="true" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.35"><path d="m10 1 8 4.5v9L10 19l-8-4.5v-9zM2 5.5l8 4.6 8-4.6M10 10v9"/></svg>3D silk</button>
+  </div>
+  <noscript><img src="media/anjali.webp" width="1122" height="1402" alt="Draped saree on stone"><img src="media/border.webp" width="1122" height="1402" alt="Indigo border and tassels"></noscript>
  </section>
  <section class="info" id="item">
   <p class="label">Silk collection &nbsp; / &nbsp; 01</p>
   <h1>Sindoor</h1>
-  <p class="sub">Vermilion silk saree</p>
+  <p class="sub">Vermilion silk-blend saree</p>
   <p id="price">₹8,400</p>
-  <p class="introtext">Small gold diamonds cross a vermilion field. An indigo border frames each fold, ending in a row of silk tassels.</p>
+  <p class="introtext">Gold flowers sit inside a fine diamond lattice. An indigo border follows the pleats down to a fringe of crimson tassels.</p>
+  <p class="palette"><span>Vermilion</span><span>Indigo</span><span>Antique gold</span></p>
   <div id="options" hidden>
    <fieldset>
     <legend>Choose a finish</legend>
@@ -38,12 +54,12 @@
    <button id="add" class="order">Add to bag</button>
    <p id="notice" role="status">One piece in this sample catalogue.</p>
   </div>
-  <details open><summary>Fabric &amp; measurements</summary><p>Silk blend · 5.5 m × 1.12 m. Includes a separate 80 cm unstitched blouse piece. The close-ups use the same illustration.</p></details>
+  <details open><summary>Fabric &amp; measurements</summary><p>Silk blend · 5.5 m × 1.12 m. Includes a separate 80 cm unstitched blouse piece. The 3D view shows a sample of the pallu in two lighting conditions. Motifs and colours may vary between these concept images.</p></details>
   <details><summary>Care &amp; dispatch</summary><p>Sample policy for this demo. Allow 2 days for dispatch, plus 3 days for the finished hem. Dry clean only. No real orders are taken.</p></details>
   <noscript>Bag controls require JavaScript. This sample does not take orders.</noscript>
  </section>
 </main>
-<footer><p>Fictional store · AI-generated product illustration · No checkout</p><button id="stock" hidden>Simulate sold out</button><a href="brief.html">Build your brief</a></footer>
+<footer><p>Fictional store · AI-generated imagery and simulated silk · No checkout</p><button id="stock" hidden>Simulate sold out</button><a href="brief.html">Build your brief</a></footer>
 <dialog id="bag" aria-labelledby="bagtitle">
  <div class="heading"><h2 id="bagtitle">Your bag</h2><button id="close">Close</button></div>
  <p id="empty">Your bag is empty.</p>

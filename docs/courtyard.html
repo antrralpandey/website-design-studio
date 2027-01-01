@@ -21,14 +21,22 @@
 <div class="route shell">
  <section class="lead stop">
   <p class="label">01 &nbsp; / &nbsp; Arrival</p>
-  <h1>Between<br>walls<span>.</span></h1>
-  <p>Follow the changing light from a shaded passage to a round opening in a clay wall.</p>
+  <h1>Between <br>walls<span>.</span></h1>
+  <p>Walk through the slatted entrance, past a reflecting pool and into a view of the mountains.</p>
   <a href="#plan">Skip to the plan ↓</a>
  </section>
  <section class="frame" aria-label="Four views of the courtyard">
   <div class="viewport">
-   <img id="still" width="1600" height="1000" src="media/court-0.webp" alt="Slatted canopy across a clay and stone entrance, with a round opening beyond." fetchpriority="high">
+   <img id="still" width="1536" height="1024" src="media/court-0.webp" alt="Slatted canopy across a clay and stone entrance, with a round opening beyond." fetchpriority="high">
    <canvas id="space" aria-label="Court House. Choose a viewpoint with the controls below." hidden></canvas>
+   <div id="optics" hidden>
+    <div class="focals" role="group" aria-label="Lens">
+      <button data-lens="24" aria-pressed="true">24 mm</button>
+      <button data-lens="35" aria-pressed="false">35 mm</button>
+      <button data-lens="50" aria-pressed="false">50 mm</button>
+    </div>
+    <button id="reframe" aria-label="Reset lens and direction">Reset</button>
+   </div>
   </div>
   <div class="railbar" hidden>
    <button id="walkmode" aria-controls="space">Start 3D walk</button>
@@ -46,8 +54,8 @@
   </article>
   <article class="stop">
    <img src="media/court-2.webp" width="1600" height="1000" alt="The stone rim at the edge of the pool leads toward the far clay wall." loading="lazy">
-   <p class="label">03 &nbsp; / &nbsp; Pool</p><h2>A stone edge.</h2>
-   <p>The long rim of the basin guides the eye towards the clay wall. The path stays on the paving and curves to the left.</p>
+   <p class="label">03 &nbsp; / &nbsp; Pool</p><h2>Water &amp; light.</h2>
+   <p>Watch the opening move across the water as the camera turns. Sunlight from the pool breaks into small patterns on the clay wall.</p>
   </article>
   <article class="stop">
    <img src="media/court-3.webp" width="1600" height="1000" alt="An oblique view through a deep circular opening framing pale distant hills." loading="lazy">
@@ -61,7 +69,7 @@
   <div>
    <p class="label">Court House &nbsp; / &nbsp; Study 02</p>
    <h2>The route.</h2>
-   <p>This fictional courtyard is a study in camera movement. The numbered plan shows the same four viewpoints as the walk.</p>
+   <p>This fictional house opens with an AI-generated concept image. The three other stills come from the 3D walk. The plan marks each camera stop. Try 24 mm for the whole court and 50 mm for the distant peaks.</p>
    <ol><li>Start outside the timber canopy.</li><li>Face the court from the passage.</li><li>Pass the near corner of the pool.</li><li>Turn towards the hills.</li></ol>
    <a href="#top">Return to the entrance ↑</a>
   </div>

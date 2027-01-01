@@ -6,7 +6,7 @@ A website design skill for AI agents. Start with a real customer decision, resea
 
 **[How to apply and copy prompts](https://antrralpandey.github.io/website-design-studio/apply.html) · [Build a brief](https://antrralpandey.github.io/website-design-studio/brief.html) · [See the test report](examples/verification.md)**
 
-30 business patterns · 7 design guides · 13 starter briefs · 2 Three.js scenes · 1 storefront · 1 full-stack exercise
+30 business patterns · 7 design guides · 13 starter briefs · 3 Three.js scenes · 1 storefront · 1 full-stack exercise
 
 ## Install
 
@@ -57,23 +57,23 @@ The [worked research example](skills/website-design-studio/references/research.m
 
 ## Run the examples locally
 
-Open the HTML files from the extracted project or run the preview server below.
+Use the preview server below for all three interactive scenes. Opening HTML files directly from disk can restrict access to textures.
 
 ### Anjali · Saree boutique
 
-Open `docs/textile.html`. Choose a finish, view the local bag and use the simulated sold-out control. The original AI-generated textile illustration and its detail crops depict a fictional item. No sale or payment takes place.
+Open `docs/textile.html`. Choose a finish, view the local bag and use the simulated sold-out control. Compare the lookbook, full drape and macro border. Choose **3D silk**, drag the pallu or set the angle, switch from daylight to golden hour and zoom into the gold thread. The [sample model](src/silk.js) builds folds, tassels and metal bindings in geometry. [View the result](docs/proof/silk.jpg). No sale or payment takes place.
 
 ### Mira 01 · Product inspection
 
-Open `docs/index.html`. Change between Poppy, Moss and Chalk, then choose **Explore in 3D**. Inspect the shade, turn the light off, rotate the lamp or jump to the dial. Escape closes the viewer. [Source geometry](src/scene.js) and [controls](docs/tour.js) show the rendering and interaction logic.
+Open `docs/index.html`. Change between Poppy, Moss and Chalk, then choose **Explore in 3D**. Inspect the window reflections on the enamel. Turn the light off and watch the spill on the desk change. Rotate the lamp or zoom in on the knurled dial. Escape closes the viewer. [Source geometry](src/scene.js) and [controls](docs/tour.js) show the rendering and interaction logic.
 
 ### Court House · Cinematic walkthrough
 
 ![Shaded canopy looking into the courtyard, with a circular view of the landscape](docs/media/court-0.webp)
 
-Open `docs/courtyard.html` and choose **Start 3D walk**. On a roomy screen, scroll through the entry, court, pool and hills. Compare the four views with the numbered plan. The [camera route](src/rail.js) follows separate position and look-target curves through the [courtyard model](src/courtyard.js).
+Open `docs/courtyard.html` and choose **Start 3D walk**. On a roomy screen, scroll through the entry, court, pool and hills. Compare the four views with the numbered plan. Drag to look around and switch between 24, 35 and 50 mm perspectives. The [pool surface](docs/proof/pool.jpg) reflects the current camera view. The [camera route](src/rail.js) follows separate position and look-target curves through the [courtyard model](src/courtyard.js).
 
-Both scenes are fictional studies. Geometry, lights, shadows, camera controls and stills are included locally. The large renderer loads only on request. Small screens and reduced-motion preferences use explicit views. Without WebGL 2, use the stills. Browsers that restrict sibling files on disk can use the local preview server.
+All three scenes are fictional studies. The Poppy room portrait, entry concept, saree stills and material maps are AI-generated. They are visual interpretations and can differ from the interactive geometry. Geometry, lights, shadows, camera controls and stills are included locally. The large renderer loads only on request. Small screens and reduced-motion preferences use explicit views. Without WebGL 2, use the stills. Browsers that restrict sibling files on disk can use the local preview server.
 
 ### Tile desk · Full-stack exercise
 
@@ -103,8 +103,8 @@ npm run test:browser
 ```
 
 - `npm run build` regenerates the standalone guide, industry data, font notices and viewer from source. Edit the modular Markdown and files in `src/` first.
-- `npm run capture` recreates the eight example screenshots in `docs/proof/` on Node 24 using Playwright with WebGL 2.
-- `npm run render` regenerates the WebP stills and repository cover from the models in a WebGL 2 browser. Use this after changing geometry or camera positions.
+- `npm run capture` recreates the ten example screenshots in `docs/proof/` on Node 24 using Playwright with WebGL 2.
+- `npm run render` regenerates the model stills and repository cover in a WebGL 2 browser. It preserves the editorial artwork and source texture maps. Use this after changing geometry or camera positions.
 - `npm run test:browser` starts temporary local servers, exercises the interactions and writes screenshots plus JSON to `reports/`. Live scene tests require a WebGL 2 capable Chromium. The quote tests run in this command on Node 24 or newer.
 - `npm run audit -- http://127.0.0.1:4173/ ./reports` checks one local site at 11 viewport sizes. For your own project use its local preview URL. Use fictional test data because reports can capture visible content. The script visits the provided loopback page without submitting forms.
 

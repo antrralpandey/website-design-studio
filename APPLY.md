@@ -40,19 +40,23 @@ Give your agent the business, target customer, primary action, languages, suppli
 
 ```text
 Website Design Studio use karke Anjali naam ki fictional saree shop ki
-mobile-first product page banao. Drape, weave aur border ke close-ups do.
+mobile-first product page banao. Model, drape aur border ki alag images do.
+3D pallu par folds aur tassels dikhana. Slider se angle, zoom aur golden
+hour lighting change kar saku. 3D band ho toh stills dikhana.
 Base price ₹8,400 aur fall & pico ₹350 extra hai. Bag ka total update karo.
 Last piece sold ho jaaye toh bag se unavailable item hatao aur reason dikhao.
 Phone aur desktop par screenshot aur interaction test do. Keep it local.
 ```
 
-[View the product page](https://antrralpandey.github.io/website-design-studio/textile.html) · [See the mobile result](docs/proof/bag.jpg)
+[View the product page](https://antrralpandey.github.io/website-design-studio/textile.html) · [Inspect the 3D pallu](docs/proof/silk.jpg) · [See the mobile result](docs/proof/bag.jpg)
 
 ### Product viewer · Three.js
 
 ```text
 Use Website Design Studio. Build a responsive table lamp page with three
 finishes, labelled camera angles and a light switch. Start with a poster.
+Show reflections on the enamel, warm spill over wood and a knurled dial.
+Let me zoom the camera and compare the desk with the lamp on and off.
 Load Three.js only on request. Preserve touch scroll and give keyboard users
 a reset and exit. Test WebGL failure and reduced motion. Show the controls
 in use and list the browsers you actually tested. Keep the project local.
@@ -65,12 +69,13 @@ in use and list the browsers you actually tested. Keep the project local.
 ```text
 Use Website Design Studio. Make a fictional courtyard house with a four-stop
 Three.js walkthrough. Move from the entrance to a shaded court, a pool and
-a circular view of hills. Check the camera path against the structure.
+a circular view of hills. Use a reflective pool and warm slatted shadows.
+Add 24, 35 and 50 mm lenses. Check the camera path against the structure.
 Include a numbered plan, four stills and direct touch controls. Show a
 forward and reverse scroll test. Keep it local.
 ```
 
-[Try the camera route](https://antrralpandey.github.io/website-design-studio/courtyard.html) · [See the last frame](docs/proof/hills.jpg)
+[Try the camera route](https://antrralpandey.github.io/website-design-studio/courtyard.html) · [See the pool](docs/proof/pool.jpg) · [See the last frame](docs/proof/hills.jpg)
 
 ### Local application · Server validation
 

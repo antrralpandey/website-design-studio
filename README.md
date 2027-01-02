@@ -116,4 +116,4 @@ The [release checks](examples/verification.md) describe the example test scope. 
 
 Created by [Antrral Pandey](https://github.com/antrralpandey). See also [Logo Design Studio](https://github.com/antrralpandey/logo-design-studio).
 
-Three.js and the bundled fonts retain their own [licence notices](notices). No separate distribution licence has been assigned to the original project. The fictional studies have no affiliation with the businesses used for research.
+The original Website Design Studio code and documentation are licensed under the [MIT License](LICENSE). Three.js, bundled fonts, and any other third-party materials remain subject to their respective [licence notices](notices). The fictional studies have no affiliation with the businesses used for research.
